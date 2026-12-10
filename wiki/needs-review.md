@@ -1,8 +1,14 @@
 ---
 type: needs-review
 title: 검토 필요
-schema_version: 0.1.0
-sources: []
+schema_version: 0.2.0
+sources:
+  - raw/meetings/2026-04-16_제품주간회의.md
 ---
 
 # 검토 필요
+
+## 온보딩·대시보드 후순위 조정의 결정 여부
+- 애매한 점: 2026-04-16 회의 안건 1에 "온보딩 개선, 대시보드 개편은 후순위로 미룸"이 있으나 결정 섹션에는 없다. 결정으로 만들지 않고 [[open-questions]]에 두었다.
+- 관련: [[topics/Q2-로드맵]], [[topics/대시보드-개편]] [출처: raw/meetings/2026-04-16_제품주간회의.md]
+- 해소 방법 제안: 결정이었다면 raw 정정 기록을 추가하거나 다음 회의에서 확인한다.
