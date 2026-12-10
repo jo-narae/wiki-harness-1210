@@ -6,7 +6,7 @@
 
 ## 1. 범위
 - 저장소 전체를 git으로 관리한다: `SSOT.md`, `governance/`, `policy/`, `raw/`, `schema/`, `wiki/`, 실행 도구.
-- (제안) Obsidian의 개인 설정 파일(`.obsidian/workspace*.json`)은 `.gitignore`로 제외한다. 나머지 `.obsidian/` 설정은 커밋한다.
+- Obsidian 설정(`.obsidian/`)은 `.gitignore`로 전부 제외한다.
 
 ## 2. 이력 보존
 lint는 git 이력으로 RAW 변조를 탐지한다([governance/RAW.md](../governance/RAW.md) 5장). 이력이 바뀌면 탐지가 무력해지므로 다음을 하지 않는다.
