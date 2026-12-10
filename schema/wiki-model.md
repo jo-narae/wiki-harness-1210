@@ -20,6 +20,16 @@ wiki/
 - 결정의 내용은 `decisions/`에만, 액션의 내용은 `actions/`에만 적는다.
 - 회의·주제·사람 페이지에서는 결정과 액션을 링크로만 가리키고 내용을 옮겨 적지 않는다. 한 줄 제목 정도는 링크 옆에 둘 수 있다.
 
+## 2.1 과거 페이지는 고치지 않는다
+히스토리를 보존하기 위해, 한 번 만든 **회의·결정·액션 페이지는 이후 회의를 반영할 때 고치지 않는다.** status를 포함한 frontmatter와 본문을 모두 그대로 둔다.
+- 결정과 액션의 `status`는 **페이지를 만든 회의 시점의 값**이다. 이후에 바뀌어도 갱신하지 않는다.
+- 이후 회의에서 생긴 변화는 다음 곳에만 기록한다.
+  - 그 회의의 회의 페이지
+  - 결정을 바꾸거나 취소했으면, 새 결정 페이지의 `supersedes`
+  - 관련 주제 페이지 (현재 상태, 유효한 결정, 진행 중 액션, 경과)
+- 어떤 결정을 나중 결정의 `supersedes`가 가리키면, 그 결정은 더 이상 유효하지 않다. 지금 유효한지는 이렇게 판단하고, 과거 결정 페이지의 `status`로 판단하지 않는다.
+- 주제·인물·index·overview·glossary·open-questions·needs-review는 현재 상태를 보여주는 페이지라서 ingest 때마다 갱신한다.
+
 ## 3. 파일명과 ID
 | 유형 | 파일 | ID |
 |---|---|---|
@@ -49,10 +59,12 @@ sources:              # 근거가 된 RAW 경로 (index, log는 비워도 됨)
 | 유형 | 필드 |
 |---|---|
 | meeting | `date`, `attendees` (목록) |
-| decision | `id`, `status` (active / superseded / reverted), `decided_on`, `supersedes`, `superseded_by`, `topics` |
-| action | `id`, `status` (open / done / dropped / unknown), `owner`, `due` (YYYY-MM-DD), `from_decision` |
+| decision | `id`, `status` (active / superseded / reverted. 만든 시점의 값이며 보통 active, 2.1장), `decided_on`, `supersedes`, `topics` |
+| action | `id`, `status` (open / done / dropped / unknown. 만든 시점의 값, 2.1장), `owner`, `due` (YYYY-MM-DD), `from_decision` |
 | topic | `status` (선택) |
 | person | 없음 |
+
+- `superseded_by`는 쓰지 않는다. 쓰려면 과거 결정 페이지를 고쳐야 하기 때문이다 (2.1장).
 
 ## 5. 출처 표기
 - 본문의 사실 문장 끝에 `[출처: raw/meetings/파일.md]`를 단다. 여러 개면 쉼표로 구분한다.
@@ -73,8 +85,12 @@ sources:              # 근거가 된 RAW 경로 (index, log는 비워도 됨)
 ## 결정
 - [[decisions/D-...]] 한 줄 제목
 ## 액션아이템
-- [[actions/A-...]] 한 줄 제목
+- [[actions/A-...]] 한 줄 제목          (이번 회의에서 새로 생긴 액션)
+- 기존 액션 상태 변화: [[actions/A-...]] 완료 / 취소 / 변경 [출처: ...]
 ## 미결 사항
+## 기타
+- 홀드된 기존 액션: [[actions/A-...]] 홀드 사유 [출처: ...]
+- 그 밖에 위 섹션에 들어가지 않는 내용
 ```
 
 ### decision
@@ -82,7 +98,7 @@ sources:              # 근거가 된 RAW 경로 (index, log는 비워도 됨)
 # <결정 제목>
 ## 내용
 ## 배경
-## 변경 이력      (supersedes / superseded_by가 있을 때)
+## 대체한 결정    (supersedes가 있을 때)
 ## 관련           (회의, 주제, 액션 링크)
 ```
 
@@ -90,7 +106,7 @@ sources:              # 근거가 된 RAW 경로 (index, log는 비워도 됨)
 ```markdown
 # <할 일>
 ## 내용
-## 진행 기록      (회의별 상태 변화, 각 줄에 출처)
+## 기록          (만든 회의와 출처. 이후 회의의 상태 변화는 적지 않는다, 2.1장)
 ```
 
 ### topic

@@ -8,14 +8,14 @@ lint는 **보고만 한다.** 아무 파일도 수정하지 않는다.
 | ERROR | 커밋된 RAW 파일의 수정·삭제·이동 (git 이력과 작업 트리) |
 | ERROR | frontmatter 누락, 필수 필드 누락, 잘못된 type·status, 잘못된 위치 |
 | ERROR | 존재하지 않는 RAW를 가리키는 출처, 깨진 위키 링크 |
-| ERROR | superseded인데 superseded_by 없음, 없는 결정을 가리키는 supersedes / superseded_by |
+| ERROR | 없는 결정을 가리키는 supersedes |
 | WARN | 커밋되지 않은 새 회의록 |
 | WARN | 현재 schema 버전과 다른 버전으로 생성된 페이지 (재생성 대상) |
 | WARN | 본문 출처가 sources에 없음, 고아 페이지, index에 없는 페이지, 기한 지난 open 액션 |
 | INFO | 위키에 반영되지 않은 회의록 |
 
 ## 2. 판단 점검 (LLM이 읽고 판단)
-1. 서로 모순되는 `active` 결정이 있는가
+1. 서로 모순되는데 어느 쪽도 다른 쪽의 `supersedes`에 없는 결정이 있는가
 2. 주제 페이지의 "현재 상태"가 최신 결정과 맞는가
 3. 본문에 출처 없는 사실 문장이 있는가
 4. 출처가 실제로 그 내용을 뒷받침하는가 (결정 페이지부터 표본 확인)
