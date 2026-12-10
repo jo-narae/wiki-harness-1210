@@ -16,9 +16,4 @@
 | `tools/` | 기계적 점검 스크립트 |
 
 ## 작업 명령
-| 명령 | 절차 문서 |
-|---|---|
-| `/ingest <raw 경로>` | [schema/workflows/ingest.md](schema/workflows/ingest.md) |
-| `/ask <질문>` | [schema/workflows/query.md](schema/workflows/query.md) |
-| `/lint` | [schema/workflows/lint.md](schema/workflows/lint.md) |
-| `/rebuild` | [schema/workflows/rebuild.md](schema/workflows/rebuild.md) |
+- 회의록을 적재(위키 반영)해야 하는 상황에서는 사용자가 `/ingest`를 입력하지 않았더라도 **반드시 `ingest` 스킬을 실행한다.** 스킬 없이 절차를 직접 수행하지 않는다.
