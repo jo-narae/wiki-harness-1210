@@ -18,7 +18,7 @@ lint는 git 이력으로 RAW 변조를 탐지한다([governance/RAW.md](../gover
 
 ## 3. 브랜치
 - `main` 하나만 쓴다.
-- 원격 저장소는 아직 정하지 않았다.
+- 원격 저장소: GitHub `jo-narae/wiki-harness-1210` (public, `origin`). https://github.com/jo-narae/wiki-harness-1210
 
 ## 4. 커밋 단위
 **한 커밋에는 한 종류의 변경만 담는다.** 종류가 섞이면 이력에서 무엇이 왜 바뀌었는지 추적할 수 없다.
